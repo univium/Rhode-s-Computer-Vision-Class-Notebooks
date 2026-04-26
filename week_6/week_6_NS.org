@@ -1,0 +1,118 @@
+#+title: Week 6 Ns
+
+* Hyperparameters
+- Learning Rate
+- Batch Size
+- Number of Epochs
+- Number of hidden layers and neurons
+** What changes did I notice when adjusting learning rate, batch size, or the number of epochs?
+** Changing the learning rate from the default 0.03 to 0.1 for example resulted in a few minor but interesting differences
+- (At 0.03) Test Loss: 0.457 @ 500 Epochs; Training Loss @ 0.330
+- (at 0.1) Test Loss: 0.427 @ 500 Epochs; Training Loss @ 0.323
+Between the two their values aren't very far off, but visually the higher amount of learning rate would result in a overall linear but sporadic graph of it's values of test & training loss over time relative to that of the learning rate being 0.03. As well, the gradient of orange (negative) & blue (positive) becomes much more unstable towards the middle likely due to the mix of values as they mix together in the centre of the circle: the same somewhat happens for the lower learning rate but isn't as complex mix.
+Some questions to ask here are,
+- Is there generally a standard amount of epochs? How do they relate to the data, features, layers and the final output?
+- Again, what does the test & training loss tell me here?
+  Because of these two metrics being the description for the output in this application, it would make sense to clarify what they are in order to use them as method of answer the further questions below.
+  What is Training Loss? What is Test Loss? What even is Loss is a better question. Loss here is the average of a value computed for either the training set or the held-out test, the latter sometimes called the validation data. This average value is that of the set of values or mappings produced by the selected loss function for measuring.... The average of the training loss is used mid-stream of the model to update weights through it's epochs, basically trying to find the set of weights within it's network that can minimize the loss.
+  - Somewhere the creation of the gradient of the model ( I think ) is created by the loss function, possibly through the process of minimizing loss?
+  - A note here that Test Error isn't the same as Loss; the former is considered a final evaluation of generalization error.
+  
+ 
+** Continuing with the learning rate of 0.1 with the same number of Epochs of 500 but with a change in batch size
+- (at batch size 10) Test Loss: 0.396 @ 500 Epochs; Training Loss @ 0.325
+- (at batch size 5 ) Test Loss: 0.277 @ 500 Epochs; Training Loss @ 0.236
+  Kind of like increasing the learning rate, decreasing the batch size results in a lower Test & Training Loss while introducing a large amount of fluctuations within both sorts of Loss over time, crudely generalizing to a downward slope. Looking back, it would be imperative to ask in what way does the decreasing (or increasing for that matter) of batch size effect the average loss on both the training & testing sets of data and how that relates to the loss function chosen and the optimizer (and what that might be).
+  - Why does a smaller batch size result in higher gradient noise?
+    This seems to be connected to the concept of a mini-batch which is a noisy estimate of the full-batch, where the variance of the noise is considered to be a stochastic gradient.
+    - What really is mini-batch?
+  - A smaller batch size often results in better generalization but also a greater amount of variance: why's that?
+  - What does it mean for common loss functions to be non-convex in deep nets?
+  - Greater noise from a low batch size can work with different optimizers for facilitating various aspects of effects on the model.
+    What am I asking again? Plainly,
+    - How does batch size effect testing & training loss.
+      Let's start from the Loss; I recall that the Loss is connected to..is it the optimizer?
+ I think I should really start to move on, giving surface level answers or even reach for Gem for learning with direction for this assignment.
+ 
+** Which settings led to faster or more stable learning?
+From the results, faster & stable might not always be a situation that can be gotten, and it needs to be defined as to what 'faster' learning is as a metric in this context. If it's to be a measure of the level of test & training loss with respect to time then it could be said that both decreasing the learning rate and batch size increase the rate of learning but causes it to be very unstable: which, is another question as to what happens when such learning becomes unstable but achieves 'better' loss results.
+** Data Types
+- Observation of different data complexities effect on learning
+*** Which datasets was the easiest for the network to learn?
+All datasets were trained using two features, LR=0.03, Noise=0, batch_size=10, without regularization, activation as Tanh with 500 epochs
+- Spiral
+  Test Loss at 0.483 & Training Loss at 0.430
+- Gaussian
+  Test & Training Loss at 0.000
+- Circle
+  Test & Training Loss at 0.001
+- Exclusive or
+  Test Loss at 0.006 and Training Loss at 0.001
+  If were to go with the metric of loss alone for both the test & training, then the Gaussian would have it all of them beat. Naturally the next question to ask here is what does such a test & loss value tell us here. Looking back, I defined at least the training loss to be an average value which is used for updating weights mid-stream for minimizing such a loss; this would imply that the model taking in the Gaussian dataset quickly attains such an average value for finding the appropriate weights.
+  Within looking back as well, I find that I had trouble understanding what was Testing Loss in connection with the loss function used ( which cannot be chosen here I think ). Looking into it, I find that it's described as an average value understood to be Loss over the test set, a set which was held out from the training & validation set; this held-out sample is used to measure how well the model will generalize to new data, perhaps once in production. It's noted there as well that when such average values from the chosen loss function are equal to each other it can imply that the model has good generalization ability.
+ 
+**** Which was the most difficult and why?
+If it's to be assumed true that when such loss metrics are equal to each other it implies that the model has good generalization then anything similar but with higher loss values would be more difficult; this would imply that the Spiral dataset might have been the most difficult.
+To answer the question of why it might have been the most difficult for the model to generalize it can be seen at least on two different levels. The first is just visually; every other dataset has clear distinctions within their set of values (positive & negative) but the spiral doesn't due to its geometric form. The second is really just the first, but that such vectors for the difference in values will be tighter together as the spiral moves inwards, causing a greater amount of compute & other methods to achieve classification by difference for those tightly packed vectors.
+** Activation Functions (Likely only other needing textbook/further work.)
+All are set for LR=0.03; No Regularization; Regularization Rate=0; problem type of Classification; and ran on 500 epochs
+- ReLU
+  Test Loss: 0.510
+  Training Loss: 0.411
+- Tanh
+  Test Loss: 0.470
+  Training Loss: 0.325
+- Sigmoid
+  Test Loss: 0.477
+  Training Loss: 0.477
+- Linear
+  Test Loss: 0.471
+  Training Loss: 0.478
+*** Which activation functions were effective for classification?
+Looking at the output metrics alone, it's hard to say which ones were more effective than another for classification out right. Each one hovered around high 0.400s for both the test & training loss, but there does seem to be an interesting discrepancy between the two for ReLU and Tanh.
+Looking at those two with them both having this sort of difference, it could be said here that both activation functions lead the model to having slight differences in generalization difficulty when training and when tested against the held-out test set. This could imply that the model is having trouble fitting to the data during its optimization but performs a bit better when tested against unseen data, implying its generalization is bit better than it appear to be.
+If the above is something to be desired, it could be understood that using the Tanh activation function provided the best results for classification.
+*** Which were appropriate for regression?
+All are set for LR=0.03; No Regularization; Regularization Rate=0; problem type of Regression; and ran on 500 epochs
+Because of the ease of the dataset, I'm going to kick the noise up to 30 for a clear distinction in activation function use.
+- ReLU
+  Test Loss: 0.012
+  Training Loss: 0.011
+- Tanh
+  Test Loss: 0.012
+  Training Loss: 0.011
+- Sigmoid
+  Test Loss: 0.012
+  Training Loss: 0.011
+- Linear
+  Test Loss: 0.012
+  Training Loss: 0.011
+  Even with kicking the noise up in order for a challenge of the activation functions, there isn't much of a difference between the choice of them for the model.
+*** Why do you think some functions performed better than others?
+Overall, it doesn't seem with basic hyperparameters that such different selections of activation functions result in any meaningful difference: though, there does exist an interesting difference of training & test loss as I've noted for the activation functions of ReLU and Tanh. Technically the Tanh function worked better there, so why was that? What are the difference between the two activation functions?
+** Batch Size Vs Epochs
+*** Did you notice any relationship between batch size and number of epochs?
+When changing just the batch size I had noticed a change in the stability of learning with the test loss decreasing in effect, but there I hadn't changed the epochs due to being asked to. So let's do that here,
+- (at batch size 10) @ 500 Epochs; Training Loss @ 0.418 & Testing Loss @ 0.460
+- (at batch size 5 ) @ 500 Epochs; Training Loss @ 0.412 & Testing Loss @ 0.453
+- (at batch size 10) @ 100 Epochs; Training Loss @ 0.448 & Testing Loss @ 0.466
+- (at batch size 5 ) @ 100 Epochs; Training Loss @ 0.459 & Testing Loss @ 0.471
+- (at batch size 10) @ 800 Epochs; Training Loss @ 0.446 & Testing Loss @ 0.464
+- (at batch size 5 ) @ 800 Epochs; Training Loss @ 0.449 & Testing Loss @ 0.479
+  Looking at the relationship to batch size & epoch amounts per binary type -- so how batch sizes of 10 change depending on epoch amount -- I can see that generally increasing the amount of epochs regardless of batch size results in a higher training loss while testing remains mostly the same throughout. Of course, you can still have a structurally 'robust' model even with such high values, but such a structure might not be able to learn anything useful for its desired prediction on unseen data which could be happening here via the increase of
+  In this case, the increasing amount of Training Loss means the model is having a harder time fitting to the data with its optimization method, which seems to be an effect of the increasing Epochs: why might this be so? Generally, a Epoch is understood to be a fixed number of passes of the entire data through the given model; an increasing of this means a greater amount of exposure of the data is given to the model: but why would the Training Loss increase here then?
+  Looking into it, generally this problem doesn't happen which means it could be of a few reasons,
+ 
+  - The small rising of the test loss conjuncted with the rising training loss could mean the model is over fitting.
+  - The learning rate may be 'too' high for this model, which means the effective step sizes were too large.
+  - Amplification of effects of propagation.
+   
+*** How did this affect training speed or model stability?
+Generally the model's stability of the metrics of Test & Training Loss was starting to form a general pattern of a U-Shape time-series, which could be the effect of one or multiple of above. It can be understood now that a greater amount of Epochs would need to be ran in order for it to be found the point in time when things start to go wrong; I say this because the speed to which a baseline of 0.400 for either of the two losses was gained very quickly, which could answer the question as to the effect of changing such hyperparameters on the model's test & train loss rates.
+* Reflection
+** How did using TensorFlow Playground help you understand neural networks more intuitively than code alone?
+It overall gives a greater focus to the sort of science at hand rather than what is possible to implement via code; viz, my thoughts are made with & without language and approximated by the use of a term.
+** How do these observations prepare you for building CNNs in future weeks?
+I see this placing me in the cockpit of model development or tuning when in such a position within a given project cycle. Very often it isn't so much that the code implementation is of a problem which takes a great amount of time but rather the engineering of the model. It prepares me to ask questions and experiment, if not helping me to learn to iterate over experiment.
+** Why is experimentation important before deploying neural networks in real-world systems?
+This is really a question of why do we experiment at all when we want to use something in the real world: because we want it to work. Work is action though, and I think you could argue action is the involvement of intelligence, so maybe experimentation in neural networks is important in order to find that particular intelligence for the action desired.

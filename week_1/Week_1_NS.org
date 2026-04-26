@@ -1,0 +1,31 @@
+#+title: Week 1: Exploring real-world applications of Computer Vision 
+
+* Identify Computer Vision Applications
+
+** Social Media Photo Filters
+I encounter this application whenever I use apps like Instagram, Snapchat, or TikTok. The system uses a smartphone camera to detect my face in real-time and overlays digital effects—like  masks or memes that move perfectly with my expressions. These systems could be used for Generative Style Transfer, where the model transforms a user's entire video feed into a different medium or generates entirely new facial features.
+
+** Advanced Driver-Assistance Systems (ADAS)
+I see this in modern vehicles that use cameras to monitor lane markings and surrounding traffic. It provides active feedback, such as vibrating the steering wheel if a user drifts out of a lane or applying emergency braking if a pedestrian is detected. This technology can be used to create synthetic training scenarios; by the learning of the geometry of real-world roads, the generative model can generate high-fidelity videos of rare events to train other models without real-world danger.
+
+* AI Project Cycle
+**  Social Media Photo Filters
+
+- Problem Scoping: The goal is to create an engaging AR filter that accurately tracks facial movements and applies digital assets with zero perceptible lag. Success is measured by tracking stability.
+- Data Acquisition: Developers gather a massive dataset of face images and videos from people of different ages, genders, and ethnicities. They also include data with "occlusions," such as people wearing glasses, hats, or holding objects in front of their faces.
+- Data Exploration: Engineers visualize the facial landmarks (points on eyes, nose, and mouth) to see if the model struggles with specific lighting or extreme head tilts. They check for imbalances, such as whether the system performs worse on users with certain facial features.
+- Modeling: A specialized Convolutional Neural Network (CNN) is trained to identify 3D facial meshes. The model learns to map a mesh of hundreds of points onto the user's face to ensure the digital filter deforms naturally when the user smiles or speaks.
+- Testing: The filter is tested on various hardware devices to ensure the frame rate stays high and the battery doesn't overheat. Beta testers provide feedback on jitter, where the filter might flicker or detach from the face in low-light environments.
+- Deployment: The optimized model is integrated into the social media app's camera interface. It is often pushed via a "lens cloud" so users can discover and use the filter globally without needing to update the entire app.
+
+* Ethical Considerations
+
+** Social Media Photo Filters
+- Ethical Issue : Data Privacy. There are concerns about whether the biometric "face maps" used for filters are being stored or sold to third parties for surveillance.
+- Mitigation Strategy : Ensure all facial processing happens locally on the user's device (edge computing) and that no biometric data is ever transmitted to a central server.
+
+** Advanced Driver-Assistance Systems (ADAS)
+- Ethical Issue : Automation Bias. Drivers may become over-reliant on the system, leading them to stop paying attention to the road entirely.
+- Mitigation Strategy : Incorporate "Driver Monitoring Systems" that use interior cameras to detect if a driver's eyes are off the road for more than a few seconds, disabling the assistance if they aren't engaged.
+- Ethical Issue : Algorithmic Bias in Safety. If the training data lacks diversity, the system might be less accurate at detecting pedestrians with darker skin or people in wheelchairs.
+- Mitigation Strategy : Require manufacturers to pass audits where the safety systems are tested against a diverse set of pedestrian profiles before the vehicle is certified for sale.

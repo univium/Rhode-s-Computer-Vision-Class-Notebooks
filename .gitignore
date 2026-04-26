@@ -1,0 +1,21 @@
+# Caches and Checkpoints
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store
+.vscode/
+
+# Large Model Weights
+*.weights
+*.bin
+*.pth
+*.h5
+
+# Datasets and Large Files
+week_11/asl_alphabet_train/
+week_11/asl_alphabet_test/
+*.zip
+*.tar.gz
+
+# Environment
+venv/
+.env

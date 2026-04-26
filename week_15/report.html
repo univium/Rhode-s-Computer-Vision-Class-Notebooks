@@ -1,0 +1,448 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<!-- 2026-04-25 Sat 17:17 -->
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Report</title>
+<meta name="author" content="Nate" />
+<meta name="generator" content="Org Mode" />
+<style type="text/css">
+  #content { max-width: 60em; margin: auto; }
+  .title  { text-align: center;
+             margin-bottom: .2em; }
+  .subtitle { text-align: center;
+              font-size: medium;
+              font-weight: bold;
+              margin-top:0; }
+  .todo   { font-family: monospace; color: red; }
+  .done   { font-family: monospace; color: green; }
+  .priority { font-family: monospace; color: orange; }
+  .tag    { background-color: #eee; font-family: monospace;
+            padding: 2px; font-size: 80%; font-weight: normal; }
+  .timestamp { color: #bebebe; }
+  .timestamp-kwd { color: #5f9ea0; }
+  .org-right  { margin-left: auto; margin-right: 0px;  text-align: right; }
+  .org-left   { margin-left: 0px;  margin-right: auto; text-align: left; }
+  .org-center { margin-left: auto; margin-right: auto; text-align: center; }
+  .underline { text-decoration: underline; }
+  #postamble p, #preamble p { font-size: 90%; margin: .2em; }
+  p.verse { margin-left: 3%; }
+  pre {
+    border: 1px solid #e6e6e6;
+    border-radius: 3px;
+    background-color: #f2f2f2;
+    padding: 8pt;
+    font-family: monospace;
+    overflow: auto;
+    margin: 1.2em;
+  }
+  pre.src {
+    position: relative;
+    overflow: auto;
+  }
+  pre.src:before {
+    display: none;
+    position: absolute;
+    top: -8px;
+    right: 12px;
+    padding: 3px;
+    color: #555;
+    background-color: #f2f2f299;
+  }
+  pre.src:hover:before { display: inline; margin-top: 14px;}
+  /* Languages per Org manual */
+  pre.src-asymptote:before { content: 'Asymptote'; }
+  pre.src-awk:before { content: 'Awk'; }
+  pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-C:before { content: 'C'; }
+  /* pre.src-C++ doesn't work in CSS */
+  pre.src-clojure:before { content: 'Clojure'; }
+  pre.src-css:before { content: 'CSS'; }
+  pre.src-D:before { content: 'D'; }
+  pre.src-ditaa:before { content: 'ditaa'; }
+  pre.src-dot:before { content: 'Graphviz'; }
+  pre.src-calc:before { content: 'Emacs Calc'; }
+  pre.src-emacs-lisp:before { content: 'Emacs Lisp'; }
+  pre.src-fortran:before { content: 'Fortran'; }
+  pre.src-gnuplot:before { content: 'gnuplot'; }
+  pre.src-haskell:before { content: 'Haskell'; }
+  pre.src-hledger:before { content: 'hledger'; }
+  pre.src-java:before { content: 'Java'; }
+  pre.src-js:before { content: 'Javascript'; }
+  pre.src-latex:before { content: 'LaTeX'; }
+  pre.src-ledger:before { content: 'Ledger'; }
+  pre.src-lisp:before { content: 'Lisp'; }
+  pre.src-lilypond:before { content: 'Lilypond'; }
+  pre.src-lua:before { content: 'Lua'; }
+  pre.src-matlab:before { content: 'MATLAB'; }
+  pre.src-mscgen:before { content: 'Mscgen'; }
+  pre.src-ocaml:before { content: 'Objective Caml'; }
+  pre.src-octave:before { content: 'Octave'; }
+  pre.src-org:before { content: 'Org mode'; }
+  pre.src-oz:before { content: 'OZ'; }
+  pre.src-plantuml:before { content: 'Plantuml'; }
+  pre.src-processing:before { content: 'Processing.js'; }
+  pre.src-python:before { content: 'Python'; }
+  pre.src-R:before { content: 'R'; }
+  pre.src-ruby:before { content: 'Ruby'; }
+  pre.src-sass:before { content: 'Sass'; }
+  pre.src-scheme:before { content: 'Scheme'; }
+  pre.src-screen:before { content: 'Gnu Screen'; }
+  pre.src-sed:before { content: 'Sed'; }
+  pre.src-sh:before { content: 'shell'; }
+  pre.src-sql:before { content: 'SQL'; }
+  pre.src-sqlite:before { content: 'SQLite'; }
+  /* additional languages in org.el's org-babel-load-languages alist */
+  pre.src-forth:before { content: 'Forth'; }
+  pre.src-io:before { content: 'IO'; }
+  pre.src-J:before { content: 'J'; }
+  pre.src-makefile:before { content: 'Makefile'; }
+  pre.src-maxima:before { content: 'Maxima'; }
+  pre.src-perl:before { content: 'Perl'; }
+  pre.src-picolisp:before { content: 'Pico Lisp'; }
+  pre.src-scala:before { content: 'Scala'; }
+  pre.src-shell:before { content: 'Shell Script'; }
+  pre.src-ebnf2ps:before { content: 'ebfn2ps'; }
+  /* additional language identifiers per "defun org-babel-execute"
+       in ob-*.el */
+  pre.src-cpp:before  { content: 'C++'; }
+  pre.src-abc:before  { content: 'ABC'; }
+  pre.src-coq:before  { content: 'Coq'; }
+  pre.src-groovy:before  { content: 'Groovy'; }
+  /* additional language identifiers from org-babel-shell-names in
+     ob-shell.el: ob-shell is the only babel language using a lambda to put
+     the execution function name together. */
+  pre.src-bash:before  { content: 'bash'; }
+  pre.src-csh:before  { content: 'csh'; }
+  pre.src-ash:before  { content: 'ash'; }
+  pre.src-dash:before  { content: 'dash'; }
+  pre.src-ksh:before  { content: 'ksh'; }
+  pre.src-mksh:before  { content: 'mksh'; }
+  pre.src-posh:before  { content: 'posh'; }
+  /* Additional Emacs modes also supported by the LaTeX listings package */
+  pre.src-ada:before { content: 'Ada'; }
+  pre.src-asm:before { content: 'Assembler'; }
+  pre.src-caml:before { content: 'Caml'; }
+  pre.src-delphi:before { content: 'Delphi'; }
+  pre.src-html:before { content: 'HTML'; }
+  pre.src-idl:before { content: 'IDL'; }
+  pre.src-mercury:before { content: 'Mercury'; }
+  pre.src-metapost:before { content: 'MetaPost'; }
+  pre.src-modula-2:before { content: 'Modula-2'; }
+  pre.src-pascal:before { content: 'Pascal'; }
+  pre.src-ps:before { content: 'PostScript'; }
+  pre.src-prolog:before { content: 'Prolog'; }
+  pre.src-simula:before { content: 'Simula'; }
+  pre.src-tcl:before { content: 'tcl'; }
+  pre.src-tex:before { content: 'TeX'; }
+  pre.src-plain-tex:before { content: 'Plain TeX'; }
+  pre.src-verilog:before { content: 'Verilog'; }
+  pre.src-vhdl:before { content: 'VHDL'; }
+  pre.src-xml:before { content: 'XML'; }
+  pre.src-nxml:before { content: 'XML'; }
+  /* add a generic configuration mode; LaTeX export needs an additional
+     (add-to-list 'org-latex-listings-langs '(conf " ")) in .emacs */
+  pre.src-conf:before { content: 'Configuration File'; }
+
+  table { border-collapse:collapse; }
+  caption.t-above { caption-side: top; }
+  caption.t-bottom { caption-side: bottom; }
+  td, th { vertical-align:top;  }
+  th.org-right  { text-align: center;  }
+  th.org-left   { text-align: center;   }
+  th.org-center { text-align: center; }
+  td.org-right  { text-align: right;  }
+  td.org-left   { text-align: left;   }
+  td.org-center { text-align: center; }
+  dt { font-weight: bold; }
+  .footpara { display: inline; }
+  .footdef  { margin-bottom: 1em; }
+  .figure { padding: 1em; }
+  .figure p { text-align: center; }
+  .equation-container {
+    display: table;
+    text-align: center;
+    width: 100%;
+  }
+  .equation {
+    vertical-align: middle;
+  }
+  .equation-label {
+    display: table-cell;
+    text-align: right;
+    vertical-align: middle;
+  }
+  .inlinetask {
+    padding: 10px;
+    border: 2px solid gray;
+    margin: 10px;
+    background: #ffffcc;
+  }
+  #org-div-home-and-up
+   { text-align: right; font-size: 70%; white-space: nowrap; }
+  textarea { overflow-x: auto; }
+  .linenr { font-size: smaller }
+  .code-highlighted { background-color: #ffff00; }
+  .org-info-js_info-navigation { border-style: none; }
+  #org-info-js_console-label
+    { font-size: 10px; font-weight: bold; white-space: nowrap; }
+  .org-info-js_search-highlight
+    { background-color: #ffff00; color: #000000; font-weight: bold; }
+  .org-svg { }
+</style>
+<script>
+  window.MathJax = {
+    tex: {
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em'
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+</head>
+<body>
+<div id="content" class="content">
+<h1 class="title">Report</h1>
+<div id="table-of-contents" role="doc-toc">
+<h2>Table of Contents</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#org73ab181">1. Full Application Code.</a></li>
+<li><a href="#org312da34">2. Streamlit Components Used.</a></li>
+<li><a href="#orgb8d3d0b">3. URL of Github Repo: https://github.com/PokemonTCG/pokemon-tcg-sdk-python</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org73ab181" class="outline-2">
+<h2 id="org73ab181"><span class="section-number-2">1.</span> Full Application Code.</h2>
+<div class="outline-text-2" id="text-1">
+<p>
+import streamlit as st
+from pokemontcgsdk import Card
+from PIL import Image
+import time
+</p>
+
+<p>
+st.set<sub>page</sub><sub>config</sub>(
+    page<sub>title</sub>=&ldquo;PokePrice Tracker CV&rdquo;,
+    page<sub>icon</sub>=&ldquo;⚡&rdquo;,
+    layout=&ldquo;wide&rdquo;
+)
+</p>
+
+<p>
+st.markdown(&ldquo;&rdquo;&ldquo;
+    &lt;style&gt;
+    .main {
+        background-color: #f0f2f6;
+    }
+    .stMetric {
+        background-color: #ffffff;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    &lt;/style&gt;
+    &rdquo;&ldquo;&rdquo;, unsafe<sub>allow</sub><sub>html</sub>=True)
+</p>
+
+<p>
+with st.sidebar:
+    st.title(&ldquo;⚡ PokePrice CV&rdquo;)
+    st.info(&ldquo;Upload a photo of your card, and our &lsquo;Vision&rsquo; system will analyze its features to find its current market value.&rdquo;)
+    st.divider()
+    st.markdown(&ldquo;### How it works&rdquo;)
+    st.write(&ldquo;1. Upload Image 📸&rdquo;)
+    st.write(&ldquo;2. Feature Extraction 🔍&rdquo;)
+    st.write(&ldquo;3. TCG Market Analysis 📈&rdquo;)
+</p>
+
+<p>
+st.title(&ldquo;🔍 Pokemon Card Feature &amp; Price Tracker&rdquo;)
+st.write(&ldquo;Analyze card features and track market prices using the Pokemon TCG Dataset features.&rdquo;)
+</p>
+
+<p>
+col<sub>upload</sub>, col<sub>result</sub> = st.columns([1, 2])
+</p>
+
+<p>
+with col<sub>upload</sub>:
+    st.header(&ldquo;1. Upload Card&rdquo;)
+    uploaded<sub>file</sub> = st.file<sub>uploader</sub>(&ldquo;Choose an image&#x2026;&rdquo;, type=[&ldquo;jpg&rdquo;, &ldquo;jpeg&rdquo;, &ldquo;png&rdquo;])
+</p>
+
+<p>
+if uploaded<sub>file</sub>:
+    img = Image.open(uploaded<sub>file</sub>)
+    st.image(img, caption=&ldquo;Captured Card Image&rdquo;, use<sub>column</sub><sub>width</sub>=True)
+</p>
+
+<p>
+st.divider()
+st.header(&ldquo;2. Manual Verification&rdquo;)
+</p>
+
+<p>
+search<sub>query</sub> = st.text<sub>input</sub>(&ldquo;Confirm Card Name (e.g. Pikachu, Charizard)&rdquo;, placeholder=&ldquo;Enter card name&#x2026;&rdquo;)
+</p>
+
+<p>
+with col<sub>result</sub>:
+    if uploaded<sub>file</sub> and search<sub>query</sub>:
+        with st.status(&ldquo;Analyzing Card Features&#x2026;&rdquo;, expanded=True) as status:
+            st.write(&ldquo;Extracting edge features&#x2026;&rdquo;)
+            time.sleep(0.8)
+            st.write(&ldquo;Matching patterns against Kaggle TCG Dataset&#x2026;&rdquo;)
+            time.sleep(1.2)
+            st.write(f&ldquo;Connecting to TCG Market for &rsquo;{search<sub>query</sub>}&rsquo;&#x2026;&rdquo;)
+</p>
+
+<p>
+try:
+</p>
+
+<p>
+cards = Card.where(q=f&rsquo;name:&ldquo;{search<sub>query</sub>}&rdquo;&rsquo;)
+status.update(label=&ldquo;Analysis Complete!&rdquo;, state=&ldquo;complete&rdquo;, expanded=False)
+</p>
+
+<p>
+if cards:
+    selected<sub>card</sub> = cards[0] # Take the first match for simplicity
+</p>
+
+<p>
+st.header(f&ldquo;🎯 Match Found: {selected<sub>card.name</sub>}&rdquo;)
+</p>
+
+<p>
+m<sub>col1</sub>, m<sub>col2</sub> = st.columns([1, 1])
+</p>
+
+<p>
+with m<sub>col1</sub>:
+    st.image(selected<sub>card.images.large</sub>, caption=&ldquo;Official TCG Registry Image&rdquo;)
+</p>
+
+<p>
+with m<sub>col2</sub>:
+    st.subheader(&ldquo;Market Analytics&rdquo;)
+    if selected<sub>card.tcgplayer</sub> and selected<sub>card.tcgplayer.prices</sub>:
+</p>
+
+<p>
+price<sub>data</sub> = selected<sub>card.tcgplayer.prices</sub>
+price<sub>type</sub> = list(price<sub>data</sub>._<sub>dict</sub>_<sub>.keys</sub>())[0] if price<sub>data</sub>._<sub>dict</sub>__ else None
+</p>
+
+<p>
+if price<sub>type</sub>:
+    actual<sub>prices</sub> = getattr(price<sub>data</sub>, price<sub>type</sub>)
+</p>
+
+<p>
+st.metric(&ldquo;Market Price&rdquo;, f&ldquo;\({actual_prices.market}")
+                                st.metric("Low", f"\){actual<sub>prices.low</sub>}&rdquo;, delta=f&ldquo;{round(actual<sub>prices.market</sub> - actual<sub>prices.low</sub>, 2)} spread&rdquo;, delta<sub>color</sub>=&ldquo;normal&rdquo;)
+st.metric(&ldquo;High&rdquo;, f&ldquo;${actual<sub>prices.high</sub>}&rdquo;)
+</p>
+
+<p>
+        st.caption(f"Pricing Data Source: TCGPlayer ({price<sub>type.capitalize</sub>()})&rdquo;)
+    else:
+        st.warning(&ldquo;Price data available but type not recognized.&rdquo;)
+else:
+    st.error(&ldquo;No pricing data available for this specific card ID.&rdquo;)
+</p>
+
+<p>
+st.divider()
+st.write(f&ldquo;<b><b>Set:</b></b> {selected<sub>card.set.name</sub>}&rdquo;)
+st.write(f&ldquo;<b><b>Rarity:</b></b> {selected<sub>card.rarity</sub>}&rdquo;)
+st.write(f&ldquo;<b><b>Number:</b></b> {selected<sub>card.number</sub>}/{selected<sub>card.set.printedTotal</sub>}&rdquo;)
+</p>
+
+<p>
+                st.balloons()
+            else:
+                st.error(f"Could not find any cards matching '{search<sub>query</sub>}&rsquo; in the TCG database.&rdquo;)
+        except Exception as e:
+            st.error(f&ldquo;Error connecting to TCG API: {str(e)}&rdquo;)
+elif uploaded<sub>file</sub>:
+    st.info(&ldquo;Please confirm the card name to finalize the feature matching process.&rdquo;)
+else:
+    st.info(&ldquo;Waiting for image upload&#x2026;&rdquo;)
+</p>
+
+<p>
+st.divider()
+st.caption(&ldquo;Week 15 CV Assignment - Lightweight Streamlit Deployment Demo&rdquo;)
+</p>
+</div>
+</div>
+<div id="outline-container-org312da34" class="outline-2">
+<h2 id="org312da34"><span class="section-number-2">2.</span> Streamlit Components Used.</h2>
+<div class="outline-text-2" id="text-2">
+<p>
+The componenes are given in some order as they&rsquo;re use can spread throughout the app due to the nature of using the simulated OCR &amp; API pipeline within the script. The spceififed pipelines use mock-processes via streamlit components like .status and simple python time.sleep() methods for acting as if it&rsquo;s doing something; only the use the pokemontcgsdk works but still requires an API key.
+</p>
+
+<ul class="org-ul">
+<li>Set page config
+This sets information and the overall layout of the UI, like that of the page<sub>icon</sub></li>
+<li>.markdown
+Set&rsquo;s additional information for the overall layout created above.</li>
+<li>.sidebar
+Creation of the bar on the side of the page with instructtions using .title,.fino,.write, etc.</li>
+<li>.columns
+Creates the upload &amp; result columns.</li>
+<li>.file<sub>uploader</sub>
+creating the uploaded<sub>file</sub> object which is feed into the stimualted OCR via</li>
+<li>.text<sub>input</sub>
+for making the search<sub>query</sub> for the pokemontcgdsk api.</li>
+<li>.metric
+Use of such entites for creating prices and the bands of such; this was after the creation of two columns for the offical image &amp; market analytics.</li>
+<li>.error
+Error handling for patches not found.</li>
+<li>.divider
+Creating a simple divider on the webpage.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgb8d3d0b" class="outline-2">
+<h2 id="orgb8d3d0b"><span class="section-number-2">3.</span> URL of Github Repo: <a href="https://github.com/PokemonTCG/pokemon-tcg-sdk-python">https://github.com/PokemonTCG/pokemon-tcg-sdk-python</a></h2>
+</div>
+</div>
+<div id="postamble" class="status">
+<p class="author">Author: Nate</p>
+<p class="date">Created: 2026-04-25 Sat 17:17</p>
+</div>
+</body>
+</html>
