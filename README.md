@@ -45,4 +45,4 @@ git clone [repository-url]
 ```
 
 ---
-*Created by [Your Name/GitHub Handle]*
+*Created by univium.*
